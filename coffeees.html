@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITY MAP TREND</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #0e4749;
+      color: #ffffff;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0a3a3c;
+      padding: 12px 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-size: 1.3em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .navbar-right input {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .icon-circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #0e4749;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .icon-circle:hover {
+      background-color: #1a6266;
+      transform: scale(1.1);
+    }
+
+    .sidenav {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #083436;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      z-index: 1;
+    }
+
+    .sidenav a {
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #ffffff;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidenav a:hover {
+      background-color: #126d6f;
+    }
+
+    .sidenav .closebtn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+    .main-content {
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .category-container {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+    }
+
+    .category-box {
+      background-color: black;
+      border-radius: 5px;
+      width: 350px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background-color 0.3s;
+      cursor: pointer;
+      padding: 10px 12px;
+    }
+
+    .category-box h2 {
+        text-align: left;
+        align-self: flex-start;
+        font-size: 1em;
+        font-weight: 500;
+        margin-bottom: 4px;
+    }
+
+    .category-box p {
+        text-align: left;
+        align-self: flex-start;
+        margin: 2px 0;
+        line-height: 1.2;
+    }
+
+    .category-box:hover {
+      background-color: #f5f5f5;
+      transform: translateY(-4px);
+    }
+
+    .category-box img {
+      width: 300px;
+      height: 320px;
+      margin-bottom: 6px;
+      align-self: center;
+      object-fit: contain;
+      border-top-left-radius: 5px;
+      border-top-right-radius: 5px;
+      object-fit: cover;
+    }
+    .next-btn-container {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 110px;
+    }
+
+    .next-btn {
+        background-color: #fff;
+        color: #000;
+        border: none;
+        border-radius: 30px;
+        padding: 10px 40px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .next-btn:hover {
+        background-color: #f5f5f5;
+        transform: translateY(-2px);
+    }
+    .info-btn {
+      margin-top: 10px;
+      background-color: #ffffff;
+      color: #0e4749;
+      border: none;
+      border-radius: 30px;
+      padding: 8px 30Spx;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+      align-self: center;
+      justify-content: center;
+    }
+
+    .info-btn:hover {
+      background-color: #f5f5f5;
+      transform: translateY(-2px);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div id="mySidenav" class="sidenav">
+    <span class="closebtn" onclick="closeNav()">&times;</span>
+    <a href="Home.html">Home</a>
+    <a href="#">Trend</a>
+    <a href="#">Promo</a>
+    <a href="map.html">Map</a>
+    <a href="#">About us</a>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <span class="menu-icon" onclick="openNav()">&#9776;</span>
+      <div class="logo">
+        <i class="fas fa-location-crosshairs"></i>
+        CITY MAP TREND
+      </div>
+    </div>
+    <div class="navbar-right">
+      <input type="text" placeholder="Search..." />
+      <div class="icon-circle"><i class="fas fa-user"></i></div>
+      <div class="icon-circle"><i class="fas fa-gear"></i></div>
+    </div>
+  </div>
+  <div class="main-content">
+    <div class="category-container">
+        <div class="category-box">
+            <img src="coffeebear.jpg">
+            <h2>COFFEE BEAR IT</h2>
+            <p>4.9 ⭐⭐⭐⭐</p>
+            <p>Address: Cebu City, 600 Cebu</p>
+            <p>Open: 24hours</p>
+            <button class="info-btn">View Details</button>
+        </div>
+        <div class="category-box">
+            <img src="cooee.jpg">
+            <h2>COOEE</h2>
+            <p>4.5 ⭐⭐⭐⭐</p>
+            <p>Address: Cebu City, 600 Cebu</p>
+            <p>Open: 24hours</p>
+            <button class="info-btn">View Details</button>
+        </div>
+        <div class="category-box">
+            <img src="hueeman.webp">
+            <h2>HueMann Co</h2>
+            <p>4.4 ⭐⭐⭐⭐</p>
+            <p>Address: Cebu City, 600 Cebu</p>
+            <p>Open: 24hours</p>
+            <button class="info-btn">View Details</button>
+        </div>
+        <div class="category-box">
+            <img src="drcoffee.jpg">
+            <h2>Dr. Cof</h2>
+            <p>4.7 ⭐⭐⭐⭐</p>
+            <p>Address: Cebu City, 600 Cebu</p>
+            <p>Open: 24hours</p>
+            <button class="info-btn">View Details</button>
+        </div>
+    </div>
+  </div>
+
+  <div class="next-btn-container">
+    <button class="next-btn">Continue..</button>
+  </div>
+
+  <script>
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "230px";
+    }
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+  </script>
+
+</body>
+</html>

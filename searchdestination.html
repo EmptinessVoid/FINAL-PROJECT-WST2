@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITY MAP TREND</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #0e4749;
+      color: #ffffff;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0a3a3c;
+      padding: 12px 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .logo {
+      font-size: 1.3em;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      font-size: 22px;
+      color: #ffffff;
+    }
+
+    .navbar-right {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .navbar-right input {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .icon-circle {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background-color: #0e4749;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+
+    .icon-circle:hover {
+      background-color: #1a6266;
+      transform: scale(1.1);
+    }
+
+    .sidenav {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background-color: #083436;
+      overflow-x: hidden;
+      transition: 0.4s;
+      padding-top: 60px;
+      z-index: 1;
+    }
+
+    .sidenav a {
+      padding: 12px 20px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #ffffff;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidenav a:hover {
+      background-color: #126d6f;
+    }
+
+    .sidenav .closebtn {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .center-content {
+      position: absolute;
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .center-content i {
+      font-size: 350px;
+      color: white;
+      margin-bottom: 30px;
+    }
+    
+    .center-content p {
+        font-weight: bold;
+    }
+
+    .center-content input {
+      width: 500px;
+      max-width: 85%;
+      padding: 12px 18px;
+      border-radius: 30px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .center-content input::placeholder {
+      text-align: center;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mySidenav" class="sidenav">
+    <span class="closebtn" onclick="closeNav()">&times;</span>
+    <a href="Home.html">Menu</a>
+    <a href="#">Trend</a>
+    <a href="#">Promo</a>
+    <a href="map.html">Map</a>
+    <a href="#">About us</a>
+  </div>
+
+  <div class="navbar">
+    <div class="navbar-left">
+      <span class="menu-icon" onclick="openNav()">&#9776;</span>
+      <div class="logo">
+        <i class="fas fa-location-crosshairs"></i>
+        CITY MAP TREND
+      </div>
+    </div>
+    <div class="navbar-right">
+      <input type="text" placeholder="Search..." />
+      <div class="icon-circle"><i class="fas fa-user"></i></div>
+      <div class="icon-circle"><i class="fas fa-gear"></i></div>
+    </div>
+  </div>
+
+  <div class="center-content">
+    <i class="fas fa-location-crosshairs"></i>
+    <p>Your destination is also our destination.</p>
+    <div>
+      <input type="text" placeholder="Search.....">
+    </div>
+  </div>
+
+  <script>
+    function openNav() {
+      document.getElementById("mySidenav").style.width = "230px";
+    }
+    function closeNav() {
+      document.getElementById("mySidenav").style.width = "0";
+    }
+  </script>
+
+</body>
+</html>
